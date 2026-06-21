@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türk Dili 1 & 2 - İnteraktif Final Provası</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f0f9ff; color: #03045e; }
+        
+        /* Responsive Chart Container */
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 300px; max-height: 350px; }
+        @media (max-width: 768px) {
+            .chart-container { height: 250px; }
+        }
+
+        .card { background: white; border-radius: 1.25rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        
+        /* Buton ve Seçenek Stilleri - Touch Friendly */
+        .btn-option { transition: all 0.2s ease-in-out; border: 2px solid #e0f2fe; background-color: #f8fafc; }
+        .btn-option:hover { background-color: #caf0f8; border-color: #90e0ef; transform: translateY(-2px); }
+        .btn-option:active { transform: translateY(0); } /* Touch feedback */
+        .btn-option.selected { background-color: #0077b6; color: white; border-color: #03045e; box-shadow: 0 4px 6px -1px rgba(0, 119, 182, 0.4); }
+        
+        .progress-bar { transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        /* Özet Akordiyon Stilleri */
+        .summary-card { transition: all 0.3s ease; border-left: 4px solid #0077b6; }
+        .summary-card:hover { transform: translateX(4px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #00b4d8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0077b6; }
+
+        /* Animation */
+        .animate-fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-[#03045e] to-[#0077b6] text-white py-6 md:py-8 shadow-lg z-10 relative">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-2xl md:text-4xl font-bold mb-2 md:mb-3 tracking-tight leading-tight"><i class="fas fa-graduation-cap mr-2"></i> Türk Dili Final Provası</h1>
+            <p class="text-blue-100 opacity-90 font-medium text-sm md:text-base">Edebiyat Tarihi & Kompozisyon & Dil Bilgisi</p>
+        </div>
+    </header>
+
+    <nav class="bg-white shadow-md mb-6 md:mb-8 sticky top-0 z-20">
+        <div class="container mx-auto px-2 flex justify-center overflow-x-auto whitespace-nowrap">
+            <button onclick="switchTab('summary')" id="tab-summary" class="py-3 md:py-4 px-3 md:px-6 font-bold text-sm md:text-base text-[#0077b6] border-b-4 border-[#0077b6] transition-colors hover:text-[#03045e] flex items-center shrink-0">
+                <i class="fas fa-book-open mr-2"></i> Konu Özetleri
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="py-3 md:py-4 px-3 md:px-6 font-bold text-sm md:text-base text-gray-500 border-b-4 border-transparent hover:text-[#0077b6] transition-colors flex items-center shrink-0">
+                <i class="fas fa-pen-nib mr-2"></i> Sınav Simülasyonu
+            </button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 max-w-5xl flex-grow mb-12 w-full">
+        
+        <!-- ÖZET BÖLÜMÜ -->
+        <section id="summary-section" class="space-y-6 animate-fade-in w-full">
+            <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm text-center mb-6 md:mb-8 border border-blue-50">
+                <h2 class="text-xl md:text-2xl font-bold text-[#03045e] mb-2">Türk Edebiyatı Dönemleri Özeti</h2>
+                <p class="text-sm md:text-base text-gray-600">Sınava girmeden önce temel dönemlerin özelliklerini ve önemli şahsiyetlerini hızlıca tekrar edin.</p>
+            </div>
+
+            <div class="summary-card card p-5 md:p-6">
+                <h3 class="text-lg md:text-xl font-bold text-[#0077b6] mb-3 flex items-center"><i class="fas fa-landmark mr-2"></i> 1. Tanzimat Dönemi Edebiyatı (1860-1896)</h3>
+                <div class="text-gray-700 space-y-3 text-sm md:text-base leading-relaxed">
+                    <p>1839 Tanzimat Fermanı'nın ilanıyla başlayan Batılılaşma hareketinin edebiyattaki yansımasıdır. Batı tarzı edebiyatın temelleri bu dönemde atılmıştır. Özellikle Fransız edebiyatı örnek alınmıştır.</p>
+                    <div class="bg-blue-50 p-3 rounded-lg border-l-4 border-[#00b4d8]">
+                        <strong>İki Döneme Ayrılır:</strong>
+                        <ul class="list-disc pl-5 space-y-2 mt-2">
+                            <li><strong>I. Dönem:</strong> Şinasi, Namık Kemal, Ziya Paşa, Ahmet Mithat Efendi. "Toplum için sanat" anlayışı hakimdir. Edebiyat, halkı eğitmek için bir araç olarak görülmüştür. Hak, adalet, hürriyet, eşitlik, vatan gibi yeni kavramlar edebiyata girmiştir. Dilde sadeleşme savunulmuş ancak tam başarılamamıştır.</li>
+                            <li><strong>II. Dönem:</strong> Recaizade Mahmut Ekrem, Abdülhak Hamit Tarhan ve Samipaşazade Sezai bu neslin öncü isimleridir. I. Dönem'in aksine, bu dönemde "Sanat sanat içindir" anlayışı tam anlamıyla hakim olmuştur. Dönemin padişahı II. Abdülhamit'in uyguladığı sıkı sansür ve ağır siyasi baskılar (istibdat dönemi), yazarları mecburen içe kapanmaya itmiştir. Bu baskı ortamının bir sonucu olarak edebiyatta vatan, hürriyet veya adalet gibi toplumsal konulardan tamamen uzaklaşılmış; bunların yerine ölüm, aşk, hayal kırıklıkları, tabiat ve metafizik ürpertiler gibi bütünüyle bireysel ve karamsar konulara dönülmüştür. Toplumu eğitme gayesi ortadan kalktığı için, Şinasi ile başlayan dilde sadeleşme çabaları da terk edilmiştir. Hedef kitle artık halk değil aydın kesim olduğu için süslü, sanatlı ve Arapça-Farsça tamlamalarla yüklü ağır bir dil kullanılmıştır. İçe kapanışa rağmen edebi yenilikler hız kesmeden devam etmiş; Abdülhak Hamit şiirde divan edebiyatı kurallarını yıkarak biçimsel devrimler yapmış, Recaizade Mahmut Ekrem yeni edebiyatın teorisyeni olarak Servet-i Fünun'a zemin hazırlamış, Samipaşazade Sezai ise roman ve hikâyede realizme (gerçekçiliğe) geçişin oldukça başarılı ilk örneklerini vermiştir.</li>
+                        </ul>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1 mt-3">
+                        <li><strong>Yeni Türler:</strong> Roman, modern hikâye, tiyatro, makale, eleştiri gibi Batılı türlerin ilk örnekleri bu dönemde verilmiştir.</li>
+                        <li><strong>İlkler:</strong> İlk Tiyatro: <em>Şair Evlenmesi</em> (Şinasi), Sahnelenen İlk Tiyatro: <em>Vatan Yahut Silistre</em> (N. Kemal), İlk Makale: <em>Tercüman-ı Ahval Mukaddimesi</em> (Şinasi).</li>
+                        <li><strong>Şiir:</strong> Divan şiirinin nazım biçimleri (kaside, gazel vb.) ve aruz ölçüsü kullanılmaya devam edilmiş, ancak içerik tamamen değişmiş; vatan, hürriyet, kanun gibi konular işlenmiştir. "Parça güzelliği" yerine "bütün güzelliği" esas alınmıştır.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="summary-card card p-5 md:p-6">
+                <h3 class="text-lg md:text-xl font-bold text-[#0077b6] mb-3 flex items-center"><i class="fas fa-feather mr-2"></i> 2. Servet-i Fünun Dönemi (Edebiyat-ı Cedide) (1896-1901)</h3>
+                <div class="text-gray-700 space-y-2 text-sm md:text-base leading-relaxed">
+                    <p>Tevfik Fikret'in "Servet-i Fünun" (Fenlerin Serveti) dergisinin başına geçmesiyle başlayan ve dönemin siyasi baskıları nedeniyle içine kapalı, karamsar bir yapı sergileyen dönemdir.</p>
+                    <ul class="list-disc pl-5 space-y-2 mt-2">
+                        <li><strong>Sanat Anlayışı:</strong> "Sanat sanat içindir" ilkesi benimsenmiştir. Toplumsal konulardan uzak durulmuş; aşk, doğa, karamsarlık, hayal kırıklıkları işlenmiştir.</li>
+                        <li><strong>Dil ve Üslup:</strong> Son derece ağır, süslü ve sanatlı bir dil kullanılmıştır. Arapça ve Farsçadan daha önce kullanılmamış kelimeler bulunup kullanılmış, Fransızca kelimelere yer verilmiştir.</li>
+                        <li><strong>Şiir:</strong> Aruz ölçüsü Türkçeye başarıyla uygulanmıştır (Tevfik Fikret). Beyit bütünlüğü kırılarak anlamın dizelere yayıldığı anjambman (ulama/aşma) tekniği kullanılmış, şiir düzyazıya (nesre) yaklaştırılmıştır. Sone, terza rima gibi Batılı nazım biçimleri ve serbest müstezat sıklıkla kullanılmıştır. "Kulak için kafiye" anlayışı benimsenmiştir. Parnasizm ve Sembolizm etkilidir.</li>
+                        <li><strong>Roman ve Hikâye:</strong> Batılı anlamda modern Türk romanı bu dönemde oluşmuştur. Halit Ziya Uşaklıgil (Mai ve Siyah, Aşk-ı Memnu) bu dönemin en büyük romancısıdır. İlk psikolojik roman olan Eylül (Mehmet Rauf) bu dönemde yazılmıştır. Realizm ve Natüralizm akımları etkilidir.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="summary-card card p-5 md:p-6">
+                <h3 class="text-lg md:text-xl font-bold text-[#0077b6] mb-3 flex items-center"><i class="fas fa-sun mr-2"></i> 3. Fecr-i Âtî Dönemi (1909-1913)</h3>
+                <div class="text-gray-700 space-y-2 text-sm md:text-base leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-2 mt-2">
+                        <li>Edebiyatımızda ilk defa bir <strong>beyanname (bildiri)</strong> yayımlayarak ortaya çıkan topluluktur.</li>
+                        <li>"Sanat, şahsi ve muhteremdir" anlayışını benimsemişlerdir.</li>
+                        <li>Servet-i Fünun'u eleştirmelerine rağmen, dil ve üslup bakımından onların devamı olmaktan öteye geçememişlerdir.</li>
+                        <li>En önemli temsilcisi <strong>Ahmet Haşim</strong>'dir.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="summary-card card p-5 md:p-6">
+                <h3 class="text-lg md:text-xl font-bold text-[#0077b6] mb-3 flex items-center"><i class="fas fa-flag mr-2"></i> 4. Millî Edebiyat Dönemi (1911-1923)</h3>
+                <div class="text-gray-700 space-y-2 text-sm md:text-base leading-relaxed">
+                    <p>1911'de Selanik'te yayımlanan "Genç Kalemler" dergisi ve Ömer Seyfettin'in yazdığı "Yeni Lisan" makalesi ile başlayan, dilde sadeleşmeyi ve yerli konuları esas alan dönemdir.</p>
+                    <ul class="list-disc pl-5 space-y-2 mt-2">
+                        <li><strong>Dil Anlayışı:</strong> "Yeni Lisan" hareketiyle İstanbul Türkçesi esas alınmış, Arapça ve Farsça tamlamalar ile Türkçe karşılığı olan yabancı kelimeler dilden atılmaya çalışılmıştır. Dilin sadeleşmesi bu dönemde başarıya ulaşmıştır.</li>
+                        <li><strong>Sanat Anlayışı:</strong> "Toplum için sanat" anlayışı benimsenmiştir. Türk tarihi, kültürü ve Anadolu coğrafyası eserlerin ana kaynağı olmuştur.</li>
+                        <li><strong>Şiir:</strong> Aruz ölçüsü reddedilmiş, Türk milletinin millî ölçüsü olan <strong>hece ölçüsü</strong> kullanılmıştır. Halk şiiri nazım biçimlerinden (koşma, mani vb.) yararlanılmıştır. Ziya Gökalp, Mehmet Emin Yurdakul (Türkçe Şiirler) dönemin önde gelen şairleridir. (Ahmet Haşim ve Yahya Kemal gibi isimler ise hece yerine aruzu ve "saf şiir" anlayışını savunarak bu ana eğilimin dışında kalmışlardır).</li>
+                        <li><strong>Roman ve Hikâye:</strong> Konular tamamen İstanbul dışına, Anadolu'ya taşınmıştır. Ömer Seyfettin, Maupassant tarzı (olay) hikâyeciliğinin en büyük temsilcisi olarak Milli Edebiyatın öncüsüdür. Halide Edip Adıvar, Yakup Kadri Karaosmanoğlu, Reşat Nuri Güntekin gibi yazarlar memleket gerçeklerini, Kurtuluş Savaşı'nı ve toplumsal sorunları Realizm akımının etkisiyle başarıyla işlemişlerdir.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="summary-card card p-5 md:p-6">
+                <h3 class="text-lg md:text-xl font-bold text-[#0077b6] mb-3 flex items-center"><i class="fas fa-building mr-2"></i> 5. Cumhuriyet Dönemi Türk Edebiyatı (1923-Günümüz)</h3>
+                <div class="text-gray-700 space-y-3 text-sm md:text-base leading-relaxed">
+                    <p>Cumhuriyet'in ilanı ve Atatürk devrimleriyle birlikte edebiyatta köklü değişimlerin yaşandığı, zengin bir dönemdir.</p>
+                    <ul class="list-disc pl-5 space-y-2 mt-2">
+                        <li><strong>Konular:</strong> Millî Mücadele, Atatürk devrimleri, Anadolu insanının sorunları, yanlış Batılılaşma, köy-kent çatışması, işçi sorunları gibi toplumsal konuların yanı sıra bireyin iç dünyası, yalnızlık ve varoluşsal sorunlar da işlenmiştir.</li>
+                        <li><strong>Dil:</strong> Dil İnkılabı'nın etkisiyle Türkçe, sade ve anlaşılır bir yapıya kavuşmuştur.</li>
+                        <li><strong>Edebi Akımlar:</strong> Sadece klasisizm veya realizm değil; varoluşçuluk, sürrealizm gibi modern akımlar da edebiyatımıza girmiştir.</li>
+                    </ul>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg mt-3">
+                        <strong class="text-[#03045e] border-b pb-1 mb-2 block">Şiirdeki Gelişmeler:</strong>
+                        <ul class="list-disc pl-5 space-y-1 mt-2 text-sm">
+                            <li><em>Beş Hececiler:</em> Millî Edebiyat etkisinde hece ölçüsüyle memleketçi şiirler yazmışlardır (Faruk Nafiz Çamlıbel vb.).</li>
+                            <li><em>Garip Akımı (I. Yeni):</em> Orhan Veli, Melih Cevdet, Oktay Rıfat. Ölçü, uyak ve söz sanatlarına karşı çıkmışlar; sıradan insanın günlük yaşamını basit bir dille (serbest ölçü) şiire taşımışlardır.</li>
+                            <li><em>İkinci Yeni:</em> Cemal Süreya, Edip Cansever, İlhan Berk. Garip akımının basitliğine tepki olarak doğmuş, soyut, imgeye dayalı, anlamın kapalı olduğu bir şiir dili yaratmışlardır (Sürrealizm etkisi).</li>
+                            <li><em>Toplumcu Gerçekçiler:</em> Nazım Hikmet öncülüğünde, ideolojik temelleri olan, serbest nazımlı ve toplumsal sorunları (işçi hakları, sömürü) işleyen şiirler yazmışlardır.</li>
+                        </ul>
+                    </div>
+
+                    <ul class="list-disc pl-5 space-y-1 mt-3">
+                        <li><strong>Roman ve Hikâye:</strong> Çok yönlü bir gelişme göstermiştir. Sabahattin Ali ile başlayan "Toplumcu Gerçekçi" roman (Kuyucaklı Yusuf), Kemal Tahir, Yaşar Kemal (İnce Memed), Orhan Kemal gibi yazarlarla köy gerçekliğini, ağa-köylü, işçi-patron çatışmalarını işlemiştir. Peyami Safa, Ahmet Hamdi Tanpınar gibi isimler bireyin iç dünyasını; Oğuz Atay, Adalet Ağaoğlu gibi isimler ise Modernist ve Post-modernist teknikleri kullanmışlardır.</li>
+                    </ul>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <button onclick="switchTab('quiz')" class="bg-[#0077b6] hover:bg-[#03045e] text-white font-bold py-3 md:py-4 px-6 md:px-10 rounded-full transition-transform transform hover:scale-105 shadow-md text-sm md:text-base w-full md:w-auto">
+                        <i class="fas fa-play mr-2"></i> Konuları Okudum, Sınavı Başlat!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SINAV BÖLÜMÜ -->
+        <section id="quiz-section" class="hidden animate-fade-in w-full">
+            
+            <!-- Quiz Intro -->
+            <div id="quiz-intro" class="card p-6 md:p-8 text-center mb-8">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-[#0077b6] text-2xl md:text-3xl">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h2 class="text-xl md:text-2xl font-bold mb-4 text-[#03045e]">65 Soruluk Kapsamlı Final Denemesi</h2>
+                <p class="mb-6 text-sm md:text-base text-gray-600 max-w-2xl mx-auto">Bu simülasyon, gönderilen tüm geçmiş yıl soruları ve ders notları derlenerek oluşturulmuştur. Edebiyat Tarihi, Tiyatro, Yazılı ve Sözlü Kompozisyon, Bilimsel Araştırma Yöntemleri ve Dil Bilgisi konularını eksiksiz olarak içerir.</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 text-sm font-medium text-gray-500">
+                    <div class="bg-gray-50 p-3 rounded-lg"><i class="fas fa-book text-[#00b4d8] mb-1 block text-lg"></i> Edebiyat</div>
+                    <div class="bg-gray-50 p-3 rounded-lg"><i class="fas fa-pen text-[#00b4d8] mb-1 block text-lg"></i> Kompozisyon</div>
+                    <div class="bg-gray-50 p-3 rounded-lg"><i class="fas fa-spell-check text-[#00b4d8] mb-1 block text-lg"></i> Dil Bilgisi</div>
+                    <div class="bg-gray-50 p-3 rounded-lg"><i class="fas fa-microscope text-[#00b4d8] mb-1 block text-lg"></i> Araştırma</div>
+                </div>
+
+                <button onclick="startQuizEngine()" class="bg-[#00b4d8] hover:bg-[#0077b6] text-white font-bold py-3 md:py-4 px-8 md:px-12 rounded-full transition-all transform hover:scale-105 shadow-lg w-full md:w-auto text-lg">
+                    Sınava Başla <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Quiz Engine -->
+            <div id="quiz-engine" class="hidden">
+                <div class="card p-4 md:p-8 relative overflow-hidden">
+                    <!-- Category Badge -->
+                    <div id="category-badge" class="absolute top-0 right-0 bg-[#e0f2fe] text-[#0077b6] px-3 md:px-4 py-1 rounded-bl-xl font-semibold text-[10px] md:text-xs uppercase tracking-wider border-b border-l border-blue-100 max-w-[50%] truncate text-right">
+                        Kategori
+                    </div>
+
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-6 mt-6 md:mt-4 gap-4">
+                        <span id="question-counter" class="font-bold text-base md:text-lg text-[#0077b6] bg-blue-50 px-3 py-1 rounded-lg inline-block w-max">Soru: 1/65</span>
+                        <div class="w-full md:w-2/3 bg-gray-100 rounded-full h-2.5 md:h-3 shadow-inner overflow-hidden">
+                            <div id="progress" class="progress-bar bg-gradient-to-r from-[#00b4d8] to-[#0077b6] h-2.5 md:h-3 rounded-full" style="width: 2%"></div>
+                        </div>
+                    </div>
+
+                    <div id="question-container" class="mb-6 md:mb-8 min-h-[250px]">
+                        <p id="question-text" class="text-base md:text-xl font-medium text-gray-800 leading-relaxed mb-6"></p>
+                        <div id="options-grid" class="grid grid-cols-1 gap-3">
+                            <!-- JS Inject -->
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6 pt-6 border-t border-gray-100">
+                        <button id="prev-btn" onclick="prevQuestion()" class="text-gray-500 hover:text-[#0077b6] hover:bg-blue-50 font-bold py-2 px-4 md:px-6 rounded-lg transition-colors disabled:opacity-30 disabled:hover:bg-transparent text-sm md:text-base flex items-center" disabled>
+                            <i class="fas fa-chevron-left mr-1 md:mr-2"></i> Önceki
+                        </button>
+                        
+                        <span id="unanswered-warning" class="text-red-500 text-xs md:text-sm font-semibold hidden absolute left-1/2 transform -translate-x-1/2 -mt-10 md:mt-0 md:relative md:translate-x-0">Boş bıraktınız!</span>
+
+                        <button id="next-btn" onclick="nextQuestion()" class="bg-[#0077b6] text-white font-bold py-2 px-6 md:px-8 rounded-lg hover:bg-[#03045e] transition-colors shadow-md disabled:opacity-50 text-sm md:text-base flex items-center">
+                            Sonraki <i class="fas fa-chevron-right ml-1 md:ml-2"></i>
+                        </button>
+                        <button id="finish-btn" onclick="showResults()" class="hidden bg-green-500 text-white font-bold py-2 px-6 md:px-8 rounded-lg hover:bg-green-600 transition-colors shadow-md text-sm md:text-base flex items-center">
+                            <i class="fas fa-flag-checkered mr-1 md:mr-2"></i> Bitir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SONUÇ BÖLÜMÜ -->
+        <section id="results-section" class="hidden space-y-6 md:space-y-8 animate-fade-in w-full">
+            <div class="card p-6 md:p-8 text-center bg-white border-t-8 border-[#0077b6]">
+                <h2 class="text-2xl md:text-3xl font-bold mb-2 text-[#03045e]">Sınav Tamamlandı!</h2>
+                <div class="text-5xl md:text-6xl font-black my-4 md:my-6 text-[#00b4d8] drop-shadow-sm flex items-baseline justify-center" id="score-text">
+                    <span id="score-value">0</span> <span class="text-2xl md:text-3xl text-gray-400 ml-2">/ 65</span>
+                </div>
+                <div class="inline-block bg-blue-50 text-[#0077b6] px-4 md:px-6 py-2 rounded-full font-medium text-sm md:text-base mb-4" id="feedback-text"></div>
+                <p class="text-xs md:text-sm text-gray-500 max-w-lg mx-auto">Aşağıdaki grafiklerden hangi konularda eksik olduğunu analiz edebilirsin. Unutma, yanlışlar öğrenmenin en iyi yoludur.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+                <!-- Donut Chart -->
+                <div class="card p-4 md:p-6 flex flex-col items-center">
+                    <h3 class="text-base md:text-lg font-bold mb-4 md:mb-6 text-gray-700 w-full border-b pb-2">Genel Başarı Oranı</h3>
+                    <div class="chart-container w-full flex-grow">
+                        <canvas id="scoreChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="card p-4 md:p-6 flex flex-col items-center">
+                    <h3 class="text-base md:text-lg font-bold mb-4 md:mb-6 text-gray-700 w-full border-b pb-2">Konu Bazlı Performans Analizi</h3>
+                    <div class="chart-container w-full flex-grow">
+                        <canvas id="topicChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-6 md:mt-8 pb-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <button onclick="location.reload()" class="bg-gray-800 hover:bg-black text-white font-bold py-3 md:py-4 px-8 rounded-full transition-colors shadow-lg w-full sm:w-auto text-sm md:text-base flex items-center justify-center">
+                    <i class="fas fa-redo-alt mr-2"></i> Baştan Başla
+                </button>
+                <button onclick="switchTab('summary')" class="bg-white border-2 border-[#0077b6] text-[#0077b6] hover:bg-blue-50 font-bold py-3 md:py-4 px-8 rounded-full transition-colors shadow-sm w-full sm:w-auto text-sm md:text-base flex items-center justify-center">
+                    <i class="fas fa-book mr-2"></i> Özetlere Dön
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- DATA: ALL 65 QUESTIONS (Merged from all user inputs, filtered and cleaned) ---
+        const questions = [
+            // EDEBİYAT TARİHİ & EDEBİ TÜRLER
+            { q: "1. \"Tarihî özellikleriyle bilinen Bilecik'in doğal güzelliklerinden de söz etmek gerek... Bilecik'e gelmişken tabiat parkı ilan edilen bu alanı görmeden geçmeyin.\"\nYukarıdaki parça hangi edebî türden alınmış olabilir?", a: ["Makale", "Nutuk", "Destan", "Gezi Yazısı", "Bildiri"], c: 3, cat: "Yazılı Anlatım" },
+            { q: "2. Aşağıdakilerden hangisi Tanzimat edebiyatının genel özelliklerinden biri değildir?", a: ["Roman, hikâye, deneme gibi türlerin ilk örnekleri verilmiştir.", "Genel olarak 'toplum için sanat' anlayışı benimsenmiştir.", "İlk büyük şahsiyeti ve yeniliğin ilk temsilcisi Şinasi'dir.", "Bu döneme damgasını vuran Tevfik Fikret, aruz ölçüsünü başarıyla uyarlamıştır.", "Yazarlar Divan edebiyatını eleştirmiş ancak etkisinden tam kurtulamamışlardır."], c: 3, cat: "Edebiyat Tarihi" },
+            { q: "3. \"Edib Ahmed Yükneki tarafından XII. yüzyılın başlarında yazılan, dinî tasavvufi konuları işleyen manzum bir öğüt kitabıdır. 40 beyit ve 101 dörtlükten oluşur.\"\nMetinde hakkında bilgi verilen eser hangisidir?", a: ["Atabetü'l-Hakayık", "Kutadgu Bilig", "Divân-ı Hikmet", "Mukaddimetü'l-Edeb", "Nehcü'l-Ferâdis"], c: 0, cat: "Edebiyat Tarihi" },
+            { q: "4. Aşağıdakilerden hangisi \"Divan Şiiri\"nin özelliklerinden değildir?", a: ["Aruz ölçüsü kullanılır.", "Arapça ve Farsça sözcük ve tamlamalara rastlanır.", "Şiirler günlük konuşma diliyle kaleme alınır.", "Nazım birimi beyittir.", "Saray ve çevresinde gelişmiş, yüksek zümreye hitap eder."], c: 2, cat: "Edebiyat Tarihi" },
+            { q: "5. Aşağıdakilerden hangisi destanların genel özellikleri arasında yer almaz?", a: ["Sözlü gelenekte oluşturulduğu için zaman içinde farklılığa uğrarlar.", "Destanlar millîdirler ve millî ülküyü yansıtırlar.", "Olayların ne zaman ve nerede cereyan ettiği kısmen bellidir.", "Destan kahramanları olağanüstü güçlere sahiptir.", "Destanlar bireysel konulardan sıkça söz ederler."], c: 4, cat: "Edebi Türler" },
+            { q: "6. Edebiyatımızda çocuğa seslenen ilk yapıt ve yapıtın yazarı aşağıdakilerden hangisidir?", a: ["Hayriye (Nabi)", "Terceme-i Telemak (Yusuf Kâmil Paşa)", "Ömer'in Çocukluğu (Muallim Naci)", "Kaşağı (Ömer Seyfettin)", "Çocuk ve Allah (Fazıl Hüsnü Dağlarca)"], c: 0, cat: "Edebiyat Tarihi" },
+            { q: "7. Aşağıdakilerden hangisi masalların özelliklerinden değildir?", a: ["Masallarda kalıplaşmış sözler (formel) bulunur.", "İçinde halk edebiyatının diğer örneklerine (ninni, deyim) rastlanabilir.", "Sonunda iyiler mutlaka ödüllendirilir, kötüler ceza alır.", "Sadece çocukları eğlendirmek için söylenir, yetişkinlere hitap etmez.", "Zor durumdaki kahramana ak saçlı ihtiyar/yaşlı kadın yardım eder."], c: 3, cat: "Yazılı Anlatım" },
+            { q: "8. \"Kahramanı hayvanlar olan bu türde kişileştirme ve intak (konuşturma) sanatlarına bolca yer verilir. Öğreticidir. Sembolik değerler vasıtasıyla ders verir.\"\nTanımı yapılan edebî tür aşağıdakilerden hangisidir?", a: ["Makale", "Fabl", "Roman", "Hikâye", "Eleştiri"], c: 1, cat: "Yazılı Anlatım" },
+            { q: "9. Aşağıdakilerden hangisi hikâyenin özelliklerinden biri değildir?", a: ["Kişileri romana göre sayıca daha azdır.", "Romandan daha kısadır.", "Hikâyede sadece gerçek olaylar anlatılır.", "Romana göre daha dar bir zaman parçasını kapsar.", "Olayın geçtiği yer (çevre) sınırlı olup ayrıntılı anlatılmaz."], c: 2, cat: "Yazılı Anlatım" },
+            { q: "10. Tiyatro terimleriyle ilgili aşağıda verilen tanımlamalardan hangisi yanlıştır?", a: ["Sahnede gösterilen olayların geçtiği yere meclis denir.", "Eseri sahneye koyan kimseye rejisör denir.", "Perdenin açılmasıyla başlayıp kapanmasıyla biten bölüme perde denir.", "Aktör ya da aktrisin şahısları canlandırmasına rol denir.", "Sahnedeki erkek oyuncuya aktör, kadın oyuncuya aktris denir."], c: 0, cat: "Tiyatro" },
+            
+            // FİKRİ YAZILAR & KOMPOZİSYON
+            { q: "11. \"Herhangi bir düşünceyi destekleyen, savunan; bir konuda bilgi veren, bu konuyu nesnel, bilimsel bir tavırla inceleyen iddia ve ispat yazılarıdır. Kişisel yargılardan uzak durulmalıdır.\"\nTanımı yapılan fikrî yazı türü hangisidir?", a: ["Makale", "Bildiri", "Deneme", "Eleştiri", "Sohbet"], c: 0, cat: "Yazılı Anlatım" },
+            { q: "12. Türk edebiyatında ilk makale örneği ve bu makalenin yazarı aşağıdakilerden hangisidir?", a: ["Eylül - Mehmet Rauf", "Kaşağı - Ömer Seyfettin", "Tercüman-ı Ahval Mukaddimesi - Şinasi", "Cezmi - Namık Kemal", "Araba Sevdası - R.M. Ekrem"], c: 2, cat: "Edebiyat Tarihi" },
+            { q: "13. Bildiri (tebliğ) ile ilgi aşağıda söylenenlerden hangisi yanlıştır?", a: ["Akademik toplantılarda sunulmak üzere bilimsel üslupla hazırlanır.", "Günübirlik yazılardır ve gündem değişince etkisini kaybeder.", "Bir toplantıda sunulan bildiriler sonradan kitaplaştırılır.", "Sempozyumlarda bildiri sunanlara 15-20 dakika süre verilir.", "Dil, uzmanlık alanının gerektirdiği terimler içerir."], c: 1, cat: "Yazılı Anlatım" },
+            { q: "14. Aşağıdakilerden hangisi sempozyum türünün özelliklerinden biri değildir?", a: ["Her konuşmacı konuyu kendi uzmanlık alanı açısından ele alır.", "Her oturumda bildiri sunan konuşmacı sayısı 3 ile 6 arasındadır.", "Bilimsel ve ciddi bir sohbet havası içinde gerçekleştirilir.", "Her oturum bir başkan tarafından yönetilir.", "Tartışma dinleyicilere de geçerse o zaman forum şekline dönüşür."], c: 4, cat: "Sözlü Anlatım" },
+            { q: "15. Aşağıdakilerden hangisi \"münazara\" türünün özelliklerinden biri değildir?", a: ["Her grup kendi sözcüsünü önceden belirler.", "Gruplardaki konuşmacı sayısı 1 ile 4 arasında değişebilir.", "Münazarada konuşmacılara 'hatip' adı verilir.", "Münazara bir başkan yönetiminde ve jüri önünde yapılır.", "Son aşamasında sözcüler savunmalarını yaparak münazarayı bitirir."], c: 2, cat: "Sözlü Anlatım" },
+            { q: "16. Aşağıdakilerden hangisi başarılı bir kompozisyon yazmak için dikkat edilmesi gereken unsurlar arasında sayılamaz?", a: ["Yolu öncelikle çok okumaktan geçer.", "Konuyu çok iyi anlamak ve kavramak gerekir.", "Düşüncelerin birbiriyle çelişmemesine dikkat edilmelidir.", "Kompozisyon yazmak doğuştan yetenek gerektirir, sonradan öğrenilemez.", "Anlatım bozukluklarına dikkat edilmelidir."], c: 3, cat: "Yazılı Anlatım" },
+            { q: "17. \"Deneme\" türüyle ilgili aşağıdakilerden hangisi söylenemez?", a: ["Özgürce seçilmiş bir konuda özgürce yazılabilir.", "Öznel bir anlatımla yazılır.", "Edebiyatımızda ilk örnekleri Tanzimat döneminde görülür.", "Yazar, düşüncelerini ispatlama gereği duymaz.", "Sözlü edebiyat ürünleridir. Sonradan yazıya geçirilmişlerdir."], c: 4, cat: "Yazılı Anlatım" },
+            { q: "18. \"Çok kötü bir şiirde bile çok iyi söylenmiş, çarpıcı bir dize bulunabilir, ama bu söz konusu şiiri iyi şiir düzeyine çıkaramaz...\" (Özdemir İnce)\nBu metin konularına göre hangi paragraf çeşidine örnektir?", a: ["Olay Paragrafı", "Betimleme Paragrafı", "Düşünce Paragrafı", "Çözümleme Paragrafı", "Bilimsel veri paragrafı"], c: 2, cat: "Paragraf Bilgisi" },
+            { q: "19. \"Şiir yalnız hayallerin görkemiyle oluşturulamaz... Ahmet Haşim, 'Şiir nesre çevrilmesi mümkün olmayan nazımdır.' sözünü bunu anlatmak için söylemiştir.\"\nBu paragrafta hangi düşünceyi geliştirme yolu ağır basmaktadır?", a: ["Benzetme", "Tanık Gösterme", "Örneklendirme", "Betimleme", "İstatistiksel Verilerden Yararlanma"], c: 1, cat: "Paragraf Bilgisi" },
+            { q: "20. Aşağıda öz geçmişle (CV) ilgili söylenenlerden hangisi yanlıştır?", a: ["Standart yazı tipi ve punto tercih edilmelidir.", "İşverende işe aday olan kişi ile ilgili iyi bir etki bırakır.", "Kısa, açık ve doğru yazılması gerekir.", "Diploma, nüfus cüzdanı, sertifika fotokopileri mutlaka baştan eklenmelidir.", "Övünmek ve abartıdan kaçınılmalıdır."], c: 3, cat: "Resmi Yazışmalar" },
+
+            // BİLİMSEL ARAŞTIRMA
+            { q: "21. Bir roman, hikâye ya da anıya ilişkin yazılmış bir eleştiri yazısı niteliklerine göre hangi kaynak türüne girmektedir?", a: ["Temel Kaynaklar", "Araştırmacı Kaynaklar", "Üçüncül Kaynaklar", "Birincil Kaynaklar", "İkincil Kaynaklar"], c: 4, cat: "Bilimsel Araştırma" },
+            { q: "22. ....., bir araştırma probleminin çözümü için, doğrulanması ya da yanlışlanması gereken önermedir.\nBu metinde boş bırakılan yere hangisi getirilmelidir?", a: ["Yöntem", "Hipotez", "Sav", "Sentez", "Yasa"], c: 1, cat: "Bilimsel Araştırma" },
+            { q: "23. Aşağıdakilerden hangisi bilimsel bir araştırmada iyi bir kuramın sahip olması gereken özellikler arasında sayılamaz?", a: ["Gözlemlenebilir olmalıdır ve sınanabilmelidir.", "Daha önceden sınaması yapılmış kuramlarla tutarlı olmalıdır.", "Kullanılacak kuramın daha önce hiçbir bilim insanı tarafından kullanılmamış olması önemlidir.", "Anlatımı kısa ve yalın olmalıdır.", "Gözlemlenebilir olgu ve ilişkilerden köken almalıdır."], c: 2, cat: "Bilimsel Araştırma" },
+
+            // DİL BİLGİSİ (KARMA)
+            { q: "24. Aşağıdaki cümlelerin hangisinde işteş çatılı fiil kullanılmıştır?", a: ["Yarın yapılacak toplantı için sınıf temizlendi.", "Kurnaz adam işlediği suçu başkasının üzerine attı.", "Sporcu sakatlanınca yarışmadan çekildi.", "Üniversitede okuyan ablamla sürekli mektuplaşırız.", "Dün akşam beni telefonla aradı."], c: 3, cat: "Dil Bilgisi" },
+            { q: "25. Aşağıdakilerden hangisi biçimce de anlamca da olumsuz bir cümledir?", a: ["Uyarılarıma rağmen bana karşı hareketlerini düzeltmiş değil.", "Hiç bilmez olur mu doğrunun ne olduğunu.", "Ne gelen var ne giden.", "Sanki her şeyi o biliyor.", "Hiç mi hakkım yok sende."], c: 0, cat: "Dil Bilgisi" },
+            { q: "26. Aşağıdaki cümlelerin hangisinde yazım yanlışı vardır?", a: ["İhtiyar balıkçı kendisine yardım eden çocuklara 10'ar lira verdi.", "Arkadaşım konservatuvarda okumaya başlayacak.", "Bu projeni TÜBİTAK'a mutlaka göndermelisin.", "Sağlıklı ve dinç oluşunu düzenli antrenman yapmasına borçlu.", "Konuyla ilgili bütün dokümanları toplayıp odama gel."], c: 0, cat: "Dil Bilgisi" },
+            { q: "27. Aşağıdakilerin hangisinde \"ki\"nin yazımında yanlışlık yapılmıştır?", a: ["Sınav iptal olmuş, oysa ki ne kadar çok çalışmıştım.", "Yeter ki doğruyu söylesin!", "Burası öyle güzel bir yer ki oradan büyülenmemek imkânsız.", "Bu kasvetli şehirde neden kalıyorum ki!", "Yarınki toplantıya kimlerin katılacağı belli oldu mu?"], c: 0, cat: "Dil Bilgisi" },
+            { q: "28. Müzik ( ) sanatların en zevklisidir ( ) ama bir şey öğretmez ( ) Buna karşılık şiir ( ) hem ruhun gıdası hem de iyi bir öğretmendir.\nBoş yerlere hangi noktalama işaretleri gelmelidir?", a: ["(,) (;) (.) (,)", "(,) (,) (,) (...)", "(,) (:) (:) (,)", "(!) (,) (:) (.)", "(,) (,) (:) (.)"], c: 0, cat: "Dil Bilgisi" },
+            { q: "29. Aşağıdakilerden hangisi yüklemin türüne göre diğerlerinden farklı bir cümledir?", a: ["Onun güler yüzüne kandılar.", "Yaşadığı durum çok üzücüydü.", "Çocuk geç kalınca annesi endişelendi.", "Yere düşünce hepimiz gülmeye başladık.", "Takımları bu sene de lig birincisi oldu."], c: 1, cat: "Dil Bilgisi" },
+            { q: "30. \"Üç saat süreyle görüştükten sonra basına bir açıklama yaptılar.\"\nBu cümledeki anlatım bozukluğunun nedeni hangisidir?", a: ["Gereksiz sözcük kullanımı", "Nesne eksikliği", "Dolaylı tümleç eksikliği", "Anlamca çelişen sözcüklerin bir arada kullanılması", "Mantık hatası"], c: 0, cat: "Dil Bilgisi" },
+            { q: "31. Aşağıdaki cümlelerin hangisinde nesne eksikliğinden kaynaklanan bir anlatım bozukluğu vardır?", a: ["Herkes kavgayı seyrediyor, müdahale etmeyi düşünmüyordu.", "Biz okula, onlar eve gidecekler.", "Nisan ayı insanı diriltir, neşe verir.", "Beni her zaman destekledi, yalnız bırakmadı.", "Sıralara yazı yazmak ve karalamak kesinlikle yasaktır."], c: 4, cat: "Dil Bilgisi" },
+            { q: "32. Aşağıdakilerden hangisi dillerin doğuşunu açıklamaya çalışan teorilerden birisi değildir?", a: ["Yansıma Teorisi", "Felsefi Teori", "İş Teorisi", "Ünlem Teorisi", "Ay-Dil Teorisi"], c: 1, cat: "Dil Bilgisi" },
+            { q: "33. \"Orta ve Güney Afrika'da yaşayan kabilelerin konuştuğu, 400 civarında dilin oluşturduğu dil ailesidir...\"\nBu dil ailesi aşağıdakilerden hangisidir?", a: ["Hint – Avrupa", "Hami–Sami", "Bantu Dilleri", "Çin – Tibet", "Ural – Altay"], c: 2, cat: "Dil Bilgisi" },
+            { q: "34. Türklerin tarih boyunca kullandıkları alfabeler içerisinde kullanım süresi ve yayılma alanı açısından en başta geleni ..........dir.", a: ["Köktürk Alfabesi", "Uygur Alfabesi", "Kiril Alfabesi", "Arap Alfabesi", "Latin Alfabesi"], c: 3, cat: "Dil Bilgisi" },
+            { q: "35. \"Maziye karışıp sevda yeminim / Bir anda unuttum seni eminim / Kalbimde kalbine yok bile kinim...\"\nDizelerde hangi ses olayı YOKTUR?", a: ["Yardımcı ünsüz", "Ünsüz benzeşmesi", "Ünsüz yumuşaması", "Ünlü daralması", "Ulama"], c: 3, cat: "Dil Bilgisi" },
+            { q: "36. Aşağıda yer alan sözcüklerden hangisi fiilden isim yapan bir yapım eki almıştır?", a: ["Meteliksiz", "Sesteş", "Temizle", "Sivril", "Saygı"], c: 4, cat: "Dil Bilgisi" },
+            { q: "37. Aşağıdakilerden hangisi Türkçe kökenli sözcüklerin genel özelliklerinden biri değildir?", a: ["Uzun ünlü bulunmaz.", "Yansıma kelimeler dışında 'j' sesi bulunmaz.", "İki ünlü yan yana gelmez.", "Hece başında birden fazla ünsüz bulunmaz.", "Sözcük köklerinde çift ünsüz bulunabilir."], c: 4, cat: "Dil Bilgisi" },
+            { q: "38. Aşağıdaki cümlelerin hangisinde oldurgan çatılı bir fiil kullanılmıştır?", a: ["Annesi onu yıllarca Ankara'da okuttu.", "Sonunda arabasını yaptırmıştı.", "Geçen haftaki deprem beni çok korkuttu.", "Yapılacak işleri tek tek yazdırdı.", "Kendi gelemeyince çocukları okuldan aldırdı."], c: 2, cat: "Dil Bilgisi" },
+            { q: "39. Aşağıdaki cümlelerin hangisinde isimden fiil yapan bir ek kullanılmıştır?", a: ["Büyütmek", "Önemsemek", "Görünmek", "Gezdirmek", "Kırılmak"], c: 1, cat: "Dil Bilgisi" },
+            { q: "40. Aşağıdaki cümlelerin hangisinde soru sıfatı kullanılmıştır?", a: ["Yarın akşam nereye gidiyoruz?", "Bunu Aslı'ya kim söylemiş?", "Buraya kadar nasıl geldi?", "Nasıl bir elbise arıyorsun?", "Ne demek istiyorsun?"], c: 3, cat: "Dil Bilgisi" },
+            
+            // KARMA / İLETİŞİM / DİĞER
+            { q: "41. Aşağıdakilerden hangisi iletişimin unsurlarından biri değildir?", a: ["Notlar", "Geri Bildirim (Dönüt)", "Mesaj (İleti)", "Gönderici (Kaynak)", "Alıcı (Hedef)"], c: 0, cat: "İletişim" },
+            { q: "42. Aşağıdakilerden hangisi iletişimin sağlanmasına engel teşkil eden bozucu etkenlerden biri değildir?", a: ["Ön yargı veya enformasyonun çarpıtılması", "Modern iletişim araçlarının kullanılmaması", "Seçimsel algı", "Empati yoksunluğu", "Uygun olmayan kanal seçimi"], c: 1, cat: "İletişim" },
+            { q: "43. Alıcının algı düzeyinde uyaran işlevi gören, ortak kodlardan oluşan sinyaller bütününe ne denir?", a: ["Mesaj", "Kaynak", "Kanal", "Kodlama", "Dönüt"], c: 0, cat: "İletişim" },
+            { q: "44. Aşağıdakilerden hangisi konuşma dili ile yazı dili arasındaki farklardan biri değildir?", a: ["Dilin tarihi gelişimini yazı diliyle takip etmek zordur.", "Genellikle hiçbir bölgede konuşulduğu gibi yazılmaz.", "Yazı dili bir dilde bulunan lehçelerden birinin zamanla diğerlerine baskın çıkmasıyla oluşur.", "Konuşma dili yazı diline göre daha doğaldır.", "Konuşma dili farklı bölgelerde değişirken yazı dili bütün ülke için birdir."], c: 0, cat: "Dil Bilgisi" },
+            { q: "45. Çin'in Kansu bölgesindeki Bin Buda mabetlerinde bulunan, iyi kalpli bir şehzadenin canlılara yardım etmek amacıyla çıktığı yolculuğu anlatan Uygur dönemi eseri hangisidir?", a: ["Kutadgu Bilig", "Altun Yaruk (Altın Işık)", "Divân-ı Hikmet", "Kalyanamkara ve Papamkara Hikâyesi", "Codex Cumanicus"], c: 3, cat: "Edebiyat Tarihi" },
+            { q: "46. Cümlelerin hangisinde yazım yanlışı vardır?", a: ["Çocuğun yüzü sapsarıydı.", "Sanatçının repertuvarı oldukça zengindi.", "Eskiciden aldığım eşyalar sapasağlam çıktı.", "Ona verdiğim kitabı hoyratça kullanmış.", "Konferans salonunda tam otuzaltı kişi vardı."], c: 4, cat: "Dil Bilgisi" },
+            { q: "47. Aşağıdaki cümlelerin hangisinde topluluk ismi yer alır?", a: ["Yüzmek benim için bir tutku.", "Dün akşam sakin sakin kitap okudum.", "En sevdiğin film hangisi?", "Müziğin sesini biraz kısar mısın?", "Sabah erken saatlerde ormanda yürümeyi seviyorum."], c: 4, cat: "Dil Bilgisi" },
+            { q: "48. Aşağıdakilerden hangisinde birleşik sözcüklerin yazımı ile ilgili bir yanlışlık yoktur?", a: ["Denizde boğulmakta olan çocuğun yardımına can kurtaran yetişti.", "İstanbul'a karayolu üzerinden gitmişler.", "Toplantı salonunu terketmek için daha ne bekliyorsunuz?", "Dilbilgisi konularına iyi çalışmalısın.", "Kahvaltıda peynir yoksa hiçbir şey yemezmiş."], c: 4, cat: "Dil Bilgisi" },
+            { q: "49. Aşağıdaki cümlelerin hangisinde anlatım bozukluğu yoktur?", a: ["Geçmişteki hatıralarını hüzünle anlattı.", "Beklenmedik sürprizle karşılaştı.", "Bu diyet kesinlikle yararlı olabilir.", "Hiç unutmam, günlerden ya cumartesi ya pazardı.", "Dedem canı sıkıldığında bahçeye inerdi."], c: 4, cat: "Dil Bilgisi" },
+            { q: "50. Cümlelerin hangisinde öznesi ortak sıralı bir cümledir?", a: ["Ev alma, komşu al.", "Ben yanarım oğluma, oğlum yanar oğluna.", "Eve misafir gelmiş, herkes bir telaş içinde.", "Kaz gelen yerden tavuk esirgenmez.", "Kapıyı çaldık; sevimli bir kız çocuğu karşıladı bizi."], c: 0, cat: "Dil Bilgisi" },
+
+            // YENİ EKLENEN SORULAR (Kullanıcının gönderdiği eski taslaktaki eksik sorular - 15 Soru)
+            { q: "51. Tutanak yazımı ile ilgili aşağıdakilerden hangisi yanlıştır?", a: ["Tutanaklara tarih atılır.", "Konuşmalar sırasıyla yazılır.", "Nesnel bir dil kullanılır.", "Tutanak tutanlarca imzalanır.", "Tutanak tutmak için uzmanlık şarttır."], c: 4, cat: "Resmi Yazışmalar" },
+            { q: "52. Dilekçe yazımı hakkında verilen bilgilerden hangisi yanlıştır?", a: ["İmza dilekçenin sol alt köşesine atılır.", "Saygılı ve ciddi bir üslup kullanılır.", "Ekler varsa sayfanın sol alt kısmında belirtilir.", "Yazılan makam adı başlığa ortalanarak yazılır.", "Tarih atılması zorunludur."], c: 0, cat: "Resmi Yazışmalar" },
+            { q: "53. \"Nehirler gazi, dağlar kahraman\" dizeleri konularına göre hangi şiir türüne girer?", a: ["Lirik Şiir", "Epik Şiir", "Didaktik Şiir", "Satirik Şiir", "Pastoral Şiir"], c: 1, cat: "Şiir Bilgisi" },
+            { q: "54. Shakespeare'in \"Yanlışlıklar Komedisi\" adlı eseri komedinin hangi türüne örnektir?", a: ["Eleştirel Komedi", "Töre Komedisi", "Karakter Komedisi", "Geleneksel Komedi", "Entrika Komedisi"], c: 4, cat: "Tiyatro" },
+            { q: "55. Geleneksel Türk tiyatrosu türlerinden olan Meddahlık geleneği için aşağıdakilerden hangisi söylenemez?", a: ["Temelde bir taklit sanatıdır.", "Tek kişilik bir gösteridir.", "Mendil ve sopa temel aksesuarlarıdır.", "\"Yeni Dünya\" adlı dekor kullanılır.", "Klişe sözlerle başlar ve biter."], c: 3, cat: "Tiyatro" },
+            { q: "56. Tiyatro sanatı ve tarihi hakkında aşağıda verilenlerden hangisi yanlıştır?", a: ["İlk ürünleri trajedi (tragedya) türündedir.", "Edebiyatımızda sahnelenen ilk eser Vatan Yahut Silistre'dir.", "Sahnede kişilerin giriş çıkışlarıyla değişen bölümlere meclis denir.", "Kavuklu ve Pişekâr orta oyununun başkişileridir.", "Dram türü sadece gülünç ve eğlenceli olayları işler."], c: 4, cat: "Tiyatro" },
+            { q: "57. Aşağıdakilerden hangisi Geleneksel Türk Tiyatrosu türlerinden biridir?", a: ["Pandomim", "Komedya", "Dram", "Tragedya", "Karagöz ve Hacivat"], c: 4, cat: "Tiyatro" },
+            { q: "58. Roman türü için aşağıda verilen bilgilerden hangisi söylenemez?", a: ["Hikâyeye göre oldukça uzun bir edebî türdür.", "Sözcüğün kökeni Latincedir.", "Anı, günlük veya mektup şeklinde yazılmış olabilir.", "Kişi kadrosu hikâyeye göre daha geniş ve detaylıdır.", "Sadece yaşanmış çok kısa anıları işler."], c: 4, cat: "Yazılı Anlatım" },
+            { q: "59. Günlük hayattan bir kesiti sunan, olaya dayanmaktan çok bir anı anlatan, serim düğüm çözüm bölümleri belirgin olmayan hikâye türü hangisidir?", a: ["Olay Hikâyesi", "Durum (Kesit) Hikâyesi", "Sosyal Hikâye", "Ben Merkezli Hikâye", "Klasik Hikâye"], c: 1, cat: "Yazılı Anlatım" },
+            { q: "60. Türk edebiyatında Şemsettin Sami tarafından yazılan ilk yerli roman aşağıdakilerden hangisidir?", a: ["Felatun Bey ile Rakım Efendi", "Kiralık Konak", "Taaşşuk-ı Talat ve Fitnat", "İntibah", "Sinekli Bakkal"], c: 2, cat: "Edebiyat Tarihi" },
+            { q: "61. Destanların oluşum aşamalarından olan \"farklı ozanların anlattığı dağınık parçaların bir bütün haline getirildiği\" son aşama hangisidir?", a: ["Doğuş Aşaması", "Yayılma Aşaması", "Derleme Aşaması", "Görselleme Aşaması", "Bilgilendirme Aşaması"], c: 2, cat: "Edebiyat Tarihi" },
+            { q: "62. Aşağıdakilerden hangisi İslamiyet öncesi Türk destanlarından biri değildir?", a: ["Ergenekon Destanı", "Battal Gazi Destanı", "Oğuz Kağan Destanı", "Alp Er Tunga Destanı", "Bozkurt Destanı"], c: 1, cat: "Edebiyat Tarihi" },
+            { q: "63. Aşağıdaki kelimelerden hangisi Türkçe kökenli sözcüklerin ses özelliklerine uyar?", a: ["Televizyon", "Seslenmek", "Seyyah", "Kontrbas", "Aile"], c: 1, cat: "Dil Bilgisi" },
+            { q: "64. \"Bülbülün türküsü\" ifadesinde aşağıdaki ses olaylarından hangisi yoktur?", a: ["Ünsüz benzeşmesi", "Ulama", "Ünsüz yumuşaması", "Ünlü daralması", "Ünlü düşmesi"], c: 3, cat: "Dil Bilgisi" },
+            { q: "65. Aşağıdakilerden hangisinde kesme işaretinin kullanımıyla ilgili bir yanlışlık yapılmıştır?", a: ["Atatürk'ün doğduğu evi ziyaret ettik.", "İstanbul'da yaşamak ne güzel...", "Ahmet'ler yarın bize akşam yemeğine gelecekmiş.", "TDK'nin yeni kurallarını okudun mu?", "1919'da Samsun'a çıkıldı."], c: 2, cat: "Dil Bilgisi" }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let myChart1 = null;
+        let myChart2 = null;
+
+        // Sekme Değiştirme Mantığı
+        function switchTab(tabId) {
+            if(tabId === 'summary') {
+                document.getElementById('summary-section').classList.remove('hidden');
+                document.getElementById('quiz-section').classList.add('hidden');
+                document.getElementById('results-section').classList.add('hidden');
+                
+                document.getElementById('tab-summary').classList.add('border-[#0077b6]', 'text-[#0077b6]');
+                document.getElementById('tab-summary').classList.remove('border-transparent', 'text-gray-500');
+                
+                document.getElementById('tab-quiz').classList.remove('border-[#0077b6]', 'text-[#0077b6]');
+                document.getElementById('tab-quiz').classList.add('border-transparent', 'text-gray-500');
+            } else {
+                document.getElementById('summary-section').classList.add('hidden');
+                
+                // Eğer sınav bittiyse results göster, bitmediyse quiz göster
+                if (currentQuestion >= questions.length - 1 && userAnswers[questions.length-1] !== null && document.getElementById('results-section').classList.contains('hidden') === false) {
+                   // Result ekrani kalmali
+                } else {
+                    document.getElementById('quiz-section').classList.remove('hidden');
+                    document.getElementById('results-section').classList.add('hidden');
+                }
+                
+                document.getElementById('tab-quiz').classList.add('border-[#0077b6]', 'text-[#0077b6]');
+                document.getElementById('tab-quiz').classList.remove('border-transparent', 'text-gray-500');
+                
+                document.getElementById('tab-summary').classList.remove('border-[#0077b6]', 'text-[#0077b6]');
+                document.getElementById('tab-summary').classList.add('border-transparent', 'text-gray-500');
+            }
+        }
+
+        // Grafik Etiketi Sarma Fonksiyonu (Responsive Tooltips)
+        function wrapLabel(label) {
+            if (label.length <= 12) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = "";
+            words.forEach(word => {
+                if ((currentLine + word).length > 12) {
+                    lines.push(currentLine.trim());
+                    currentLine = word + " ";
+                } else {
+                    currentLine += word + " ";
+                }
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        function startQuizEngine() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-engine').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-counter').innerText = `Soru: ${currentQuestion + 1}/${questions.length}`;
+            document.getElementById('progress').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('category-badge').innerText = q.cat;
+
+            // Reset warning
+            document.getElementById('unanswered-warning').classList.add('hidden');
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            q.a.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `btn-option p-3 md:p-4 text-left rounded-xl font-medium w-full text-gray-700 text-sm md:text-base flex items-center ${userAnswers[currentQuestion] === idx ? 'selected' : ''}`;
+                btn.innerHTML = `<span class="inline-flex shrink-0 w-6 h-6 md:w-8 md:h-8 rounded-full border-2 border-current items-center justify-center mr-3 font-bold text-xs md:text-sm">${String.fromCharCode(65 + idx)}</span> <span class="flex-grow">${opt}</span>`;
+                btn.onclick = () => selectOption(idx);
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('finish-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('finish-btn').classList.add('hidden');
+            }
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentQuestion] = idx;
+            document.getElementById('unanswered-warning').classList.add('hidden'); // Hide warning on select
+            loadQuestion(); // Re-render to show selection
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function showResults() {
+            // Check for unanswered questions
+            if(userAnswers.includes(null)) {
+                // Find first unanswered question
+                const firstUnanswered = userAnswers.indexOf(null);
+                
+                if(!confirm(`Boş bıraktığınız sorular var (İlk boş: Soru ${firstUnanswered + 1}).\n\nSınavı yine de bitirmek istediğinize emin misiniz?`)) {
+                    // Navigate to the first unanswered question if they cancel
+                    currentQuestion = firstUnanswered;
+                    loadQuestion();
+                    document.getElementById('unanswered-warning').classList.remove('hidden');
+                    return;
+                }
+            }
+
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('results-section').classList.remove('hidden');
+            window.scrollTo(0, 0); // Scroll to top for results
+
+            let score = 0;
+            const categoryStats = {};
+
+            questions.forEach((q, idx) => {
+                if (!categoryStats[q.cat]) categoryStats[q.cat] = { correct: 0, total: 0 };
+                categoryStats[q.cat].total++;
+                
+                if (userAnswers[idx] === q.c) {
+                    score++;
+                    categoryStats[q.cat].correct++;
+                }
+            });
+
+            // Animate Score Counter
+            animateValue("score-value", 0, score, 1000);
+            
+            // Geribildirim
+            let feedback = "";
+            let icon = "";
+            let percentage = (score / questions.length) * 100;
+
+            if(percentage >= 80) { feedback = "Mükemmel! Final Sınavına tamamen hazırsın."; icon = "fa-trophy"; }
+            else if(percentage >= 60) { feedback = "İyi bir temelin var, ancak eksik olduğun konuları özetlerden tekrar etmelisin."; icon = "fa-thumbs-up"; }
+            else { feedback = "Konu açıkların çok fazla. Kesinlikle konu özetlerini baştan sona okumalısın."; icon = "fa-exclamation-triangle text-red-500"; }
+            
+            document.getElementById('feedback-text').innerHTML = `<i class="fas ${icon} mr-2"></i> ${feedback}`;
+
+            // Small delay before rendering charts for smoother transition
+            setTimeout(() => {
+                renderCharts(score, categoryStats);
+            }, 300);
+        }
+
+        // Animate counter utility
+        function animateValue(id, start, end, duration) {
+            if (start === end) {
+                document.getElementById(id).innerHTML = end;
+                return;
+            }
+            let obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function renderCharts(score, stats) {
+            if(myChart1) myChart1.destroy();
+            if(myChart2) myChart2.destroy();
+
+            const tooltipConfig = {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        return Array.isArray(label) ? label.join(' ') : label;
+                    }
+                }
+            };
+
+            // Donut Chart: Başarı Oranı
+            const ctx1 = document.getElementById('scoreChart').getContext('2d');
+            myChart1 = new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Doğru Cevaplar', 'Yanlış / Boş'],
+                    datasets: [{
+                        data: [score, questions.length - score],
+                        backgroundColor: ['#0077b6', '#e0f2fe'],
+                        hoverBackgroundColor: ['#03045e', '#bae6fd'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff',
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: { 
+                        tooltip: tooltipConfig,
+                        legend: { position: 'bottom', labels: { font: { family: 'Inter', size: 12 } } }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+
+            // Bar Chart: Konu Analizi
+            const catLabels = Object.keys(stats).map(wrapLabel);
+            const catData = Object.keys(stats).map(k => ((stats[k].correct / stats[k].total) * 100).toFixed(0));
+
+            // Dynamic color array based on percentage
+            const barColors = catData.map(val => val >= 70 ? '#00b4d8' : val >= 40 ? '#90e0ef' : '#ffb4a2');
+            const hoverColors = catData.map(val => val >= 70 ? '#0077b6' : val >= 40 ? '#00b4d8' : '#e5989b');
+
+            const ctx2 = document.getElementById('topicChart').getContext('2d');
+            myChart2 = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: catLabels,
+                    datasets: [{
+                        label: 'Başarı Yüzdesi (%)',
+                        data: catData,
+                        backgroundColor: barColors,
+                        hoverBackgroundColor: hoverColors,
+                        borderRadius: 6,
+                        barPercentage: 0.7
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            max: 100,
+                            grid: { color: '#f1f5f9', drawBorder: false },
+                            ticks: { font: { family: 'Inter', size: 10 }, stepSize: 20 }
+                        },
+                        x: {
+                            grid: { display: false, drawBorder: false },
+                            ticks: { 
+                                font: { family: 'Inter', size: 10 },
+                                maxRotation: 45,
+                                minRotation: 0
+                            }
+                        }
+                    },
+                    plugins: { 
+                        tooltip: tooltipConfig,
+                        legend: { display: false }
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
